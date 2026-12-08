@@ -44,9 +44,6 @@ export default function AboutPage() {
                 Mimi Care is childcare in my own home, for children aged <Fill>{site.ages}</Fill>. After school it&apos;s a calm place to land, with
                 a snack, a quiet table for homework and time to play. In the holidays the days are longer and there&apos;s more room for fun.
               </p>
-              <p>
-                <Fill>[Training and checks, exactly as the client confirms them. For example: DBS check, paediatric first aid, safeguarding, food hygiene.]</Fill>
-              </p>
               <p>Choosing childcare is a big decision. That&apos;s why every family is welcome to visit, ask anything and take their time.</p>
             </div>
           </Reveal>

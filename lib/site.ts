@@ -28,7 +28,7 @@ export const site = {
 
   email: 'mimicare2@myyahoo.com',
 
-  instagram: '[@instagram]',
+  instagram: '',
   /** e.g. "https://instagram.com/mimicare". Leave empty to hide Instagram everywhere. */
   instagramHref: '',
 
@@ -95,7 +95,7 @@ export const offers = [
     alt: 'A boy resting his head on his hand as he writes in a notebook at a table',
     summary:
       'Collected from school and brought back to a calm, friendly home, with a snack, help with homework and time to play until you arrive.',
-    points: ['Pick-ups from [schools to confirm]', 'A snack when they get in', 'Homework time, then time to unwind'],
+    points: ['Collected from school', 'A snack when they get in', 'Homework time, then time to unwind'],
   },
   {
     slug: 'holidays',
@@ -158,19 +158,19 @@ export const faqs = [
   },
   {
     q: 'Which schools do you collect from?',
-    a: '[To confirm with the client: the schools she drops off at and collects from.]',
+    a: 'Send me the name of your child’s school and I’ll let you know if I can do the pick-up.',
   },
   {
     q: 'What are your hours?',
     a: `${site.hours}. If you need something slightly different, just ask and we can talk it through.`,
   },
   {
-    q: 'Can I pay with Tax-Free Childcare or childcare vouchers?',
-    a: '[To confirm with the client: Tax-Free Childcare, childcare vouchers, and the fees and booking terms.]',
+    q: 'How much does it cost, and how can I pay?',
+    a: 'Get in touch and I’ll talk you through the fees and the ways you can pay, based on the days and hours you need.',
   },
   {
-    q: 'Is food included?',
-    a: '[To confirm with the client: which snacks and meals are provided, and how allergies and dietary needs are handled.]',
+    q: 'What about food and allergies?',
+    a: 'Let me know about any allergies or dietary needs when you get in touch, and we’ll go through what your child will eat while they’re with me.',
   },
   {
     q: 'How do I arrange a visit?',
