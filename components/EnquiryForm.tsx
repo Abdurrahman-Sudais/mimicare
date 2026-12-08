@@ -18,7 +18,7 @@ export default function EnquiryForm() {
     if (data.website) return // honeypot: real people never see this field
 
     // Written the way the parent would say it, ready for WhatsApp or email.
-    const hi = isSet(site.firstName) ? `Hi ${site.firstName}` : 'Hi'
+    const hi = 'Hi'
     const text = [
       `${hi}, this is ${data.name}.${data.childAge ? ` I’m looking for childcare for my child, who is ${data.childAge}.` : ''}${data.start ? ` We’d be looking to start ${data.start}.` : ''}`,
       data.message,

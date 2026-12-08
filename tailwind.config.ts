@@ -23,15 +23,6 @@ const config: Config = {
       maxWidth: {
         site: '1320px',
       },
-      keyframes: {
-        marquee: {
-          from: { transform: 'translateX(0)' },
-          to: { transform: 'translateX(-50%)' },
-        },
-      },
-      animation: {
-        marquee: 'marquee 40s linear infinite',
-      },
     },
   },
   plugins: [],

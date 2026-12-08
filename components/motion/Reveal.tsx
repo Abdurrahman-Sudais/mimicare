@@ -4,25 +4,28 @@ import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import type { ReactNode } from 'react'
 
 export const ease = [0.22, 1, 0.36, 1] as const
+/** Mimi Care's motion: a soft, springy "pop", like a sticker being pressed on. */
+export const pop = { type: 'spring', stiffness: 170, damping: 20, mass: 0.9 } as const
 
 type RevealProps = {
   children: ReactNode
   delay?: number
-  y?: number
   className?: string
   as?: 'div' | 'li' | 'section' | 'span'
+  /** Tilt (degrees) the element settles from. */
+  tilt?: number
 }
 
-export function Reveal({ children, delay = 0, y = 28, className, as = 'div' }: RevealProps) {
+export function Reveal({ children, delay = 0, className, as = 'div', tilt = 0 }: RevealProps) {
   const reduce = useReducedMotion()
   const Tag = motion[as]
   return (
     <Tag
       className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduce ? false : { opacity: 0, y: 22, scale: 0.97, rotate: tilt }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-      transition={{ duration: 0.9, ease, delay }}
+      transition={{ ...pop, delay }}
     >
       {children}
     </Tag>
@@ -31,11 +34,11 @@ export function Reveal({ children, delay = 0, y = 28, className, as = 'div' }: R
 
 const container: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.08 } },
+  show: { transition: { staggerChildren: 0.09 } },
 }
 export const item: Variants = {
-  hidden: { opacity: 0, y: 26 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+  hidden: { opacity: 0, y: 26, scale: 0.96 },
+  show: { opacity: 1, y: 0, scale: 1, transition: pop },
 }
 
 export function Stagger({ children, className }: { children: ReactNode; className?: string }) {

@@ -5,7 +5,7 @@ import { gallery } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Gallery',
-  description: 'A glimpse of play, stories, creativity and fresh air at Mimi Care.',
+  description: 'A glimpse of play, baking, homework and fresh air at Mimi Care.',
 }
 
 export default function GalleryPage() {
@@ -13,8 +13,9 @@ export default function GalleryPage() {
     <>
       <PageHero
         kicker="Gallery"
+        tone="oat"
         title={['Little moments, ', { text: 'big days.', accent: true }]}
-        intro="Painting, building, stories and muddy boots: the everyday moments that make a good day."
+        intro="Baking, building, homework and fresh air: the everyday moments that make a good afternoon."
       />
       <section className="container-site pb-28 sm:pb-36">
         <GalleryGrid items={gallery} />

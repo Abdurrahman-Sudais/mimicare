@@ -10,16 +10,14 @@ export const site = {
   name: 'Mimi Care',
   tagline: 'Like home, with a little more wonder.',
 
-  /** The childminder's name, as parents should see it. */
-  childminder: '[Childminder’s full name]',
-  firstName: '[First name]',
-
   /** The full age range cared for. Shown everywhere ages appear. TO CONFIRM: the upper age. */
   ages: '5 to [16]',
   /** Same range for small spaces, e.g. "0–11". */
   agesShort: '5–[16]',
 
   hours: '[Days], 9am to 6pm',
+  /** Just the times, for small spaces. */
+  hoursShort: '9am to 6pm',
   /** Ofsted registration number (from the certificate of registration). */
   ofsted: '2770968',
 
@@ -65,7 +63,7 @@ export const emailHref = isSet(site.email) ? `mailto:${site.email}` : undefined
 export const whatsappWith = (text: string) =>
   `https://wa.me/${site.phoneDigits}?text=${encodeURIComponent(text)}`
 
-const hi = isSet(site.firstName) ? `Hi ${site.firstName}` : 'Hi'
+const hi = 'Hi'
 
 /** Pre-filled WhatsApp messages, written the way a parent would actually text. */
 export const waMessages = {

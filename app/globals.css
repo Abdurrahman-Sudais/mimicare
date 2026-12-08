@@ -24,9 +24,9 @@
   .container-site {
     @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12;
   }
-  /* Section label, led by the small arch from the logo */
+  /* Section label: a little name-tag sticker, led by the small arch from the logo */
   .kicker {
-    @apply inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.22em] text-plum-500;
+    @apply inline-flex items-center gap-2 rounded-full border border-plum/10 bg-white py-1.5 pl-3 pr-4 text-[14px] font-semibold text-plum shadow-[0_1px_0_rgba(43,27,46,0.06)];
   }
   .kicker::before {
     content: '';
@@ -35,25 +35,63 @@
       center / contain no-repeat;
   }
   .kicker-light {
-    @apply text-white/70;
+    @apply border-white/15 bg-white/10 text-oat shadow-none;
   }
   .display {
-    @apply font-display font-semibold tracking-[-0.03em] text-plum;
+    @apply font-display font-semibold tracking-[-0.035em] text-plum;
   }
   .accent {
     @apply text-clay-700;
   }
+  /* Buttons: a pill with the arrow tucked in its own round "window" */
   .btn {
-    @apply relative inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-bold transition-colors duration-300;
+    @apply relative inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full py-2 pl-6 pr-2 text-[15px] font-bold transition-colors duration-300;
+  }
+  .btn-plain {
+    @apply pr-6;
+  }
+  .btn-icon {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform duration-500 ease-[cubic-bezier(.34,1.56,.64,1)];
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover .btn-icon {
+      transform: rotate(-45deg) scale(1.06);
+    }
   }
   .btn-primary {
     @apply btn bg-plum text-white hover:bg-plum-700;
   }
+  .btn-primary .btn-icon {
+    @apply bg-butter text-plum;
+  }
   .btn-ghost {
-    @apply btn border border-plum/20 text-plum hover:border-plum hover:bg-plum hover:text-white;
+    @apply btn border border-plum/15 bg-white text-plum hover:border-plum/40;
+  }
+  .btn-ghost .btn-icon {
+    @apply bg-clay-100 text-plum;
   }
   .btn-butter {
     @apply btn bg-butter text-plum hover:bg-[#F7DC92];
+  }
+  .btn-butter .btn-icon {
+    @apply bg-plum text-butter;
+  }
+  /* A row of little arches along the top edge of a section (the "rooftops") */
+  .scallop {
+    --s: 56px;
+    @apply pointer-events-none block w-full;
+    height: calc(var(--s) / 2);
+    -webkit-mask: radial-gradient(circle calc(var(--s) / 2) at 50% 100%, #000 calc(100% - 0.5px), transparent) 0 0 / var(--s) calc(var(--s) / 2) repeat-x;
+    mask: radial-gradient(circle calc(var(--s) / 2) at 50% 100%, #000 calc(100% - 0.5px), transparent) 0 0 / var(--s) calc(var(--s) / 2) repeat-x;
+  }
+  @media (min-width: 640px) {
+    .scallop {
+      --s: 88px;
+    }
+  }
+  /* Slightly tilted sticker labels used around photos */
+  .sticker {
+    @apply inline-flex items-center gap-2 rounded-2xl border border-plum/10 bg-white px-4 py-2.5 text-[14px] font-bold leading-tight text-plum shadow-[0_10px_24px_-14px_rgba(43,27,46,0.45)];
   }
   .link-underline {
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;

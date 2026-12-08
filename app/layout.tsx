@@ -61,7 +61,6 @@ const structuredData = {
   description,
   ...(phoneHref ? { telephone: `+${site.phoneDigits}` } : {}),
   ...(emailHref ? { email: site.email } : {}),
-  ...(isSet(site.childminder) ? { founder: { '@type': 'Person', name: site.childminder } } : {}),
   address,
   ...(site.instagramHref ? { sameAs: [site.instagramHref] } : {}),
 }

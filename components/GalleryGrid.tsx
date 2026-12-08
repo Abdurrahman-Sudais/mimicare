@@ -9,8 +9,9 @@ import { getLenis } from './motion/SmoothScroll'
 
 type Item = { src: string; alt: string; tag: string; w: number; h: number }
 
-// A few photos take the arch shape from the logo; the rest are soft rectangles.
-const shapes = ['rounded-[28px]', 'rounded-t-[999px] rounded-b-[28px]', 'rounded-[28px]', 'rounded-[28px]', 'rounded-t-[999px] rounded-b-[28px]']
+// Photos pinned up like prints: a white border, a caption, and a slight tilt.
+const tilts = ['-rotate-[1.6deg]', 'rotate-[1.2deg]', '-rotate-[0.8deg]', 'rotate-[1.8deg]', 'rotate-[0.6deg]', '-rotate-[1.4deg]']
+const pins = ['bg-clay', 'bg-butter', 'bg-mist-300']
 
 export default function GalleryGrid({ items }: { items: Item[] }) {
   const tags = useMemo(() => ['All', ...Array.from(new Set(items.map((i) => i.tag)))], [items])
@@ -37,14 +38,14 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
 
   return (
     <>
-      <div className="mb-12 flex flex-wrap gap-2" role="group" aria-label="Filter photos">
+      <div className="mb-12 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter photos">
         {tags.map((t) => (
           <button
             key={t}
             type="button"
             aria-pressed={tag === t}
             onClick={() => setTag(t)}
-            className={`relative min-h-[44px] rounded-full px-5 py-2.5 text-[14px] font-bold transition-colors ${tag === t ? 'text-white' : 'text-plum hover:bg-white'}`}
+            className={`relative min-h-[44px] rounded-full border px-5 py-2.5 text-[14px] font-bold transition-colors ${tag === t ? 'border-plum text-oat' : 'border-plum/10 bg-white text-plum hover:border-plum/30'}`}
           >
             {tag === t && <motion.span layoutId="pill" className="absolute inset-0 rounded-full bg-plum" transition={{ duration: 0.5, ease }} />}
             <span className="relative">{t}</span>
@@ -53,29 +54,31 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
       </div>
 
       <LayoutGroup>
-        <motion.ul layout className="columns-1 gap-5 sm:columns-2 lg:columns-3 [&>li]:mb-5">
+        <motion.ul layout className="columns-1 gap-8 sm:columns-2 lg:columns-3 [&>li]:mb-8">
           <AnimatePresence mode="popLayout">
             {shown.map((it, i) => (
               <motion.li
                 layout
                 key={it.src}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.6, ease }}
-                className="break-inside-avoid"
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ type: 'spring', stiffness: 170, damping: 20 }}
+                className="break-inside-avoid px-1 pt-3"
               >
                 <button
                   type="button"
                   onClick={() => setActive(i)}
-                  className={`group relative block w-full overflow-hidden bg-mist-100 ${shapes[i % shapes.length]}`}
-                  style={{ aspectRatio: `${it.w} / ${it.h}` }}
+                  className={`group relative block w-full rounded-[10px] bg-white p-3 pb-0 text-left shadow-[0_18px_40px_-24px_rgba(43,27,46,0.55)] transition-transform duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] hover:rotate-0 hover:scale-[1.02] focus-visible:rotate-0 ${tilts[i % tilts.length]}`}
                   aria-label={`Open photo: ${it.alt}`}
                 >
-                  <Image src={it.src} alt={it.alt} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
-                  {/* Always visible on touch screens; fades in on hover only where a mouse can hover */}
-                  <span className="absolute bottom-4 left-4 rounded-full bg-oat/90 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-plum transition-opacity duration-300 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
-                    {it.tag}
+                  <span className={`absolute -top-2.5 left-1/2 z-10 h-5 w-5 -translate-x-1/2 rounded-full ring-4 ring-white/70 ${pins[i % pins.length]}`} aria-hidden />
+                  <span className="relative block w-full overflow-hidden rounded-[4px] bg-mist-100" style={{ aspectRatio: `${it.w} / ${it.h}` }}>
+                    <Image src={it.src} alt={it.alt} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
+                  </span>
+                  <span className="flex items-center justify-between px-1 py-3.5">
+                    <span className="font-display text-[18px] font-semibold tracking-[-0.02em]">{it.tag}</span>
+                    <span className="text-[12px] font-bold text-plum-500">View</span>
                   </span>
                 </button>
               </motion.li>
@@ -87,7 +90,7 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
       <AnimatePresence>
         {active !== null && shown[active] && (
           <motion.div
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-plum/95 p-4 sm:p-10"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-oat/95 p-4 backdrop-blur-md sm:p-10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -104,12 +107,12 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
               className="relative h-full max-h-[80vh] w-full max-w-5xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <Image src={shown[active].src} alt={shown[active].alt} fill sizes="100vw" className="rounded-[24px] object-contain" />
+              <Image src={shown[active].src} alt={shown[active].alt} fill sizes="100vw" className="object-contain drop-shadow-[0_24px_40px_rgba(43,27,46,0.25)]" />
             </motion.div>
-            <p className="absolute bottom-5 left-1/2 w-[min(90vw,640px)] -translate-x-1/2 text-center text-[14px] text-oat/75">
-              {shown[active].alt} <span className="text-oat/45">· {active + 1} / {shown.length}</span>
+            <p className="absolute bottom-5 left-1/2 w-[min(90vw,640px)] -translate-x-1/2 text-center text-[14px] text-plum-700">
+              {shown[active].alt} <span className="text-plum-500">· {active + 1} / {shown.length}</span>
             </p>
-            <button type="button" onClick={close} aria-label="Close" className="absolute right-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20">
+            <button type="button" onClick={close} aria-label="Close" className="absolute right-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-plum text-oat hover:bg-plum-700">
               <X className="h-5 w-5" />
             </button>
             {[-1, 1].map((d) => (
@@ -121,7 +124,7 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
                   step(d)
                 }}
                 aria-label={d < 0 ? 'Previous photo' : 'Next photo'}
-                className={`absolute top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 ${d < 0 ? 'left-3' : 'right-3'}`}
+                className={`absolute top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-plum text-oat hover:bg-plum-700 ${d < 0 ? 'left-3' : 'right-3'}`}
               >
                 {d < 0 ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
               </button>

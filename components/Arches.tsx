@@ -16,7 +16,7 @@ type Photo = { src: string; alt: string; position?: string }
  * and a 1.5% oat ring around the big arch keeps the two apart.
  *
  * variant "hero": both arches hold photos, animates on load, with a butter sun and parallax.
- * variant "founder": the big arch holds the photo and the small arch is solid clay, as in the mark.
+ * variant "feature": the big arch holds the photo and the small arch is solid clay, as in the mark.
  */
 export default function Arches({
   big,
@@ -27,7 +27,7 @@ export default function Arches({
 }: {
   big: Photo
   small?: Photo
-  variant?: 'hero' | 'founder'
+  variant?: 'hero' | 'feature'
   className?: string
   priority?: boolean
 }) {
@@ -40,7 +40,7 @@ export default function Arches({
 
   const hero = variant === 'hero'
   const d = reduce ? 0 : 1
-  // Hero animates as the page loads; the founder version when it scrolls into view.
+  // Hero animates as the page loads; the feature version when it scrolls into view.
   const trigger = (to: TargetAndTransition) =>
     hero ? { animate: to } : { whileInView: to, viewport: { once: true, margin: '0px 0px -15% 0px' } }
 

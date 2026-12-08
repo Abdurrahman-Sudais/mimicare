@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import PageHero from '@/components/PageHero'
-import SplitHeading from '@/components/motion/SplitHeading'
-import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal'
-import EnquiryForm from '@/components/EnquiryForm'
+import Heading from '@/components/motion/Heading'
+import { Reveal } from '@/components/motion/Reveal'
+import VisitPanel from '@/components/VisitPanel'
 import Fill from '@/components/Fill'
 import { Arch } from '@/components/Logo'
 import { isSet, offers, site, values } from '@/lib/site'
@@ -15,98 +15,103 @@ export const metadata: Metadata = {
   description: `Home-based childcare from an Ofsted-registered childminder${isSet(site.area) ? ` in ${site.area}` : ''}: after-school care, school pick-ups and holiday cover${site.ages.includes('[') ? '' : ` for children aged ${site.ages}`}. Book a visit.`,
 }
 
-const masks = ['rounded-t-[999px] rounded-b-[32px]', 'rounded-[32px]', 'rounded-t-[999px] rounded-b-[32px]']
+const panel = ['bg-clay-100', 'bg-mist-100', 'bg-butter-100']
 
 export default function ChildcarePage() {
   return (
     <>
       <PageHero
         kicker="Childcare"
+        tone="mist"
         title={['After school, ', { text: 'and all holiday.', accent: true }]}
-        intro="Safe, friendly care in a real home before your child heads back to you: collected from school, fed, homework done and time to play."
+        intro="Safe, friendly care in a real home until your child heads back to you: collected from school, fed, homework done and time to play."
       >
-        <Reveal delay={0.55}>
-          <p className="mt-8 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full bg-white px-5 py-3 text-[15px] font-semibold">
-            <Arch className="h-3 w-3.5" /> Ages <Fill>{site.ages}</Fill>
-            <span className="text-plum-500/60">·</span>
-            <span className="font-medium text-plum-500">
-              <Fill>{site.hours}</Fill>
-            </span>
-          </p>
+        <Reveal delay={0.4}>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <span className="sticker -rotate-2"><Arch className="h-3 w-3.5" /> Ages <Fill>{site.ages}</Fill></span>
+            <span className="sticker rotate-2"><Fill>{site.hours}</Fill></span>
+          </div>
+        </Reveal>
+        <Reveal delay={0.5}>
+          <nav aria-label="Services" className="mt-8 flex flex-wrap justify-center gap-2">
+            {offers.map((o) => (
+              <a key={o.slug} href={`#${o.slug}`} className="flex min-h-[44px] items-center rounded-full bg-plum px-5 text-[14px] font-bold text-oat transition-colors hover:bg-plum-700">
+                {o.title}
+              </a>
+            ))}
+          </nav>
         </Reveal>
       </PageHero>
 
-      <section className="container-site space-y-24 pb-28 sm:space-y-36 sm:pb-36">
+      <section className="container-site space-y-6 pb-24 sm:space-y-8 sm:pb-32">
         {offers.map((o, i) => (
-          <article key={o.slug} id={o.slug} className="grid scroll-mt-28 items-center gap-12 lg:grid-cols-12">
-            <Reveal className={`lg:col-span-6 ${i % 2 ? 'lg:order-2' : ''}`}>
-              <div className={`relative aspect-[4/3.4] overflow-hidden ${masks[i % masks.length]} bg-mist-100`}>
-                <Image src={o.image} alt={o.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          <article key={o.slug} id={o.slug} className={`scroll-mt-28 rounded-[40px] p-4 sm:p-6 ${panel[i % panel.length]}`}>
+            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+              <Reveal className={i % 2 ? 'lg:order-2' : ''}>
+                <div className="relative aspect-[4/3.6] overflow-hidden rounded-t-[999px] rounded-b-[28px] bg-white">
+                  <Image src={o.image} alt={o.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+                </div>
+              </Reveal>
+              <div className="px-2 pb-4 sm:px-4 lg:py-6">
+                <Reveal>
+                  <span className="sticker -rotate-2 !py-1.5 text-[13px]">
+                    <Fill>{o.age}</Fill>
+                  </span>
+                </Reveal>
+                <Heading className="mt-5 text-[38px] leading-[1.04] sm:text-[52px]" parts={[o.title]} />
+                <Reveal delay={0.1}>
+                  <p className="mt-5 text-[18px] leading-relaxed text-plum-700">{o.summary}</p>
+                  <div className="mt-7 rounded-[24px] bg-white p-6">
+                    <p className="text-[14px] font-bold text-plum-500">What&apos;s included</p>
+                    <ul className="mt-4 space-y-3">
+                      {o.points.map((pt) => (
+                        <li key={pt} className="flex items-start gap-3 text-[16px] font-semibold">
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-plum text-butter">
+                            <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                          </span>
+                          <span><Fill>{pt}</Fill></span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <Link href="#enquire" className="btn-primary mt-7">
+                    Ask about a place
+                    <span className="btn-icon"><ArrowRight className="h-4 w-4" /></span>
+                  </Link>
+                </Reveal>
               </div>
-            </Reveal>
-            <div className={`lg:col-span-5 ${i % 2 ? 'lg:col-start-1' : 'lg:col-start-8'}`}>
-              <Reveal>
-                <p className="flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.2em] text-clay-700">
-                  <span className="font-display text-[15px] normal-case tracking-normal text-plum-500">0{i + 1}</span>
-                  <Fill>{o.age}</Fill>
-                </p>
-              </Reveal>
-              <SplitHeading className="display mt-4 text-[42px] leading-[1.02] sm:text-[58px]" parts={[o.title]} />
-              <Reveal delay={0.1}>
-                <p className="mt-6 text-[18px] leading-relaxed text-plum-500">{o.summary}</p>
-                <ul className="mt-8 space-y-3">
-                  {o.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-3 text-[16px] font-semibold">
-                      <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-clay-100">
-                        <Arch className="h-2.5 w-3" />
-                      </span>
-                      <span>
-                        <Fill>{pt}</Fill>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <Link href="#enquire" className="mt-10 inline-flex items-center gap-2 font-bold">
-                  <span className="link-underline">Ask about a place</span> <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Reveal>
             </div>
           </article>
         ))}
       </section>
 
-      <section className="bg-plum text-oat">
-        <div className="container-site py-28 sm:py-36">
-          <p className="kicker kicker-light">Every day</p>
-          <SplitHeading className="display mt-6 max-w-3xl text-[40px] leading-[1.02] !text-oat sm:text-[60px]" parts={['What you can ', { text: 'count on.', accent: true }]} />
-          <Stagger className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((v) => (
-              <StaggerItem key={v.title} className="rounded-[28px] bg-white/[0.06] p-8 ring-1 ring-white/10">
-                <Arch className="h-5 w-6" />
-                <h3 className="mt-10 font-display text-[24px] font-semibold tracking-[-0.02em]">{v.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-oat/75">{v.text}</p>
-              </StaggerItem>
-            ))}
-          </Stagger>
+      <section className="pb-24 sm:pb-32">
+        <span className="scallop bg-plum" aria-hidden />
+        <div className="bg-plum py-20 text-oat sm:py-28">
+          <div className="container-site">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="kicker kicker-light">Every day</p>
+              <Heading light className="mt-6 text-[40px] leading-[1.02] sm:text-[60px]" parts={['What you can ', { text: 'count on.', accent: true }]} />
+            </div>
+            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {values.map((v, i) => (
+                <Reveal key={v.title} delay={i * 0.07} tilt={i % 2 ? 4 : -4} className={`rounded-t-[999px] rounded-b-[28px] bg-oat px-7 pb-8 pt-16 text-center text-plum ${i % 2 ? 'lg:mt-10' : ''}`}>
+                  <Arch className="mx-auto h-6 w-7" />
+                  <h3 className="display mt-6 text-[24px] leading-[1.1]">{v.title}</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-plum-500">{v.text}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="enquire" className="container-site scroll-mt-24 py-28 sm:py-36">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="kicker">Places</p>
-            <SplitHeading className="display mt-6 text-[40px] leading-[1.02] sm:text-[56px]" parts={['Come and ', { text: 'see for yourself.', accent: true }]} />
-            <Reveal>
-              <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-plum-500">
-                Places are limited in a home setting, so it&apos;s worth asking early. Tell me about your child and the days you need, and I&apos;ll get back to you.
-              </p>
-            </Reveal>
-          </div>
-          <div className="lg:col-span-7">
-            <EnquiryForm />
-          </div>
-        </div>
-      </section>
+      <VisitPanel
+        id="enquire"
+        kicker="Places"
+        title={['Come and ', { text: 'see for yourself.', accent: true }]}
+        intro="Places are limited in a home setting, so it’s worth asking early. Tell me about your child and the days you need, and I’ll get back to you."
+      />
     </>
   )
 }

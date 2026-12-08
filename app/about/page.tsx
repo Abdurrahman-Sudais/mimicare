@@ -1,96 +1,102 @@
 import type { Metadata } from 'next'
+import { ArrowRight, BadgeCheck } from 'lucide-react'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import Arches from '@/components/Arches'
-import SplitHeading from '@/components/motion/SplitHeading'
-import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal'
-import ScrollText from '@/components/motion/ScrollText'
+import Heading from '@/components/motion/Heading'
+import { Reveal } from '@/components/motion/Reveal'
 import Fill from '@/components/Fill'
-import { Arch } from '@/components/Logo'
+import { Arch, Mark } from '@/components/Logo'
 import { isSet, site, values } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: `Meet ${isSet(site.childminder) ? site.childminder : 'the childminder'} behind Mimi Care, an Ofsted-registered childminder offering warm, home-based childcare.`,
+  description: `About Mimi Care, an Ofsted-registered childminder${isSet(site.area) ? ` in ${site.area}` : ''} offering after-school and holiday care in a real home.`,
 }
+
+const tints = ['bg-clay-100', 'bg-mist-100', 'bg-butter-100', 'bg-white']
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
         kicker="About"
+        tone="clay"
         title={['Small setting.\n', { text: 'Big hearts.', accent: true }]}
         intro="Mimi Care is childcare in a real home: one familiar face, a calm routine, and a parent who always knows how the day went."
       />
 
-      <section className="container-site grid items-center gap-16 pb-28 sm:pb-36 lg:grid-cols-12">
+      {/* The setting */}
+      <section className="container-site grid items-center gap-14 pb-24 sm:pb-32 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Arches
-            variant="founder"
+            variant="feature"
             className="mx-auto max-w-[460px]"
-            big={{ src: '/images/founder-placeholder.jpg', alt: 'Wooden toys arranged on white shelves in a bright playroom', position: '40% 50%' }}
+            big={{ src: '/images/g-lego.jpg', alt: 'A child building a small LEGO house with two minifigures beside it', position: '55% 50%' }}
           />
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
-          <p className="kicker">Your childminder</p>
-          <h2 className="display mt-6 text-[42px] leading-[1.04] sm:text-[58px]">
-            <Fill>{site.childminder}</Fill>
-          </h2>
+          <p className="kicker">The setting</p>
+          <Heading className="mt-6 text-[42px] leading-[1.04] sm:text-[58px]" parts={['A real home,\n', { text: 'made for children.', accent: true }]} />
           <Reveal>
-            <div className="mt-8 space-y-5 text-[18px] leading-relaxed text-plum-500">
+            <div className="mt-8 space-y-5 text-[18px] leading-relaxed text-plum-700">
               <p>
-                <Fill>[A short introduction in the childminder’s own words: who they are, their background with children, and what led them to open Mimi Care.]</Fill>
+                Mimi Care is childcare in my own home, for children aged <Fill>{site.ages}</Fill>. After school it&apos;s a calm place to land, with
+                a snack, a quiet table for homework and time to play. In the holidays the days are longer and there&apos;s more room for fun.
               </p>
               <p>
-                <Fill>[Training and qualifications, exactly as the client confirms them. For example: childcare qualification, paediatric first aid, safeguarding, food hygiene.]</Fill>
+                <Fill>[Training and checks, exactly as the client confirms them. For example: DBS check, paediatric first aid, safeguarding, food hygiene.]</Fill>
               </p>
-              <p>
-                Choosing a childminder means choosing a person, not just a place. That&apos;s why every family is welcome to visit, ask anything and
-                take their time.
-              </p>
+              <p>Choosing childcare is a big decision. That&apos;s why every family is welcome to visit, ask anything and take their time.</p>
             </div>
           </Reveal>
           <Reveal delay={0.1}>
             <Link href="/contact" className="btn-primary mt-10">
-              Arrange a visit <ArrowRight className="h-4 w-4" />
+              Arrange a visit
+              <span className="btn-icon"><ArrowRight className="h-4 w-4" /></span>
             </Link>
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-plum py-28 text-oat sm:py-40">
-        <div className="container-site">
-          <p className="kicker kicker-light">My promise to you</p>
-          <ScrollText
-            className="display mt-10 max-w-5xl text-[34px] leading-[1.12] !text-oat sm:text-[52px] lg:text-[60px]"
-            text="When you leave your child with me, you should be able to stop worrying and get on with your day. Your child known by name. Their day shaped around them. You, always in the loop."
-            accentWords={['worrying', 'loop.']}
-          />
-        </div>
+      {/* The promise, as a note on the fridge */}
+      <section className="container-site pb-24 sm:pb-32">
+        <Reveal tilt={-2}>
+          <figure className="relative mx-auto max-w-5xl -rotate-1 rounded-[40px] bg-plum px-7 pb-12 pt-16 text-oat sm:px-16 sm:pb-16 sm:pt-20">
+            <span className="absolute -top-5 left-1/2 h-10 w-28 -translate-x-1/2 rotate-2 rounded-md bg-butter/90" aria-hidden />
+            <Mark tone="reversed" className="h-10 w-auto" />
+            <blockquote className="mt-8 font-display text-[30px] font-semibold leading-[1.15] tracking-[-0.03em] sm:text-[46px]">
+              When you leave your child with me, you should be able to stop <span className="text-butter">worrying</span> and get on with your
+              day. Your child known by name. Their afternoon shaped around them. You, always <span className="text-clay">in the loop.</span>
+            </blockquote>
+            <figcaption className="mt-8 text-[15px] font-semibold text-oat/70">My promise to every family</figcaption>
+          </figure>
+        </Reveal>
       </section>
 
-      <section className="container-site py-28 sm:py-36">
-        <p className="kicker">What I stand for</p>
-        <SplitHeading className="display mt-6 max-w-4xl text-[40px] leading-[1.02] sm:text-[60px]" parts={['The small things, ', { text: 'done properly.', accent: true }]} />
-        <Stagger className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {values.map((v) => (
-            <StaggerItem key={v.title} className="rounded-[28px] border border-line bg-white p-8">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-clay-100">
-                <Arch className="h-3.5 w-4" />
-              </span>
-              <h3 className="mt-8 font-display text-[24px] font-semibold tracking-[-0.02em]">{v.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-plum-500">{v.text}</p>
-            </StaggerItem>
+      {/* Values */}
+      <section className="container-site pb-24 sm:pb-32">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="kicker">What I stand for</p>
+          <Heading className="mt-6 text-[40px] leading-[1.02] sm:text-[60px]" parts={['The small things, ', { text: 'done properly.', accent: true }]} />
+        </div>
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {values.map((v, i) => (
+            <Reveal key={v.title} delay={i * 0.07} tilt={i % 2 ? 3 : -3} className={`rounded-[32px] p-8 ${tints[i % tints.length]}`}>
+              <Arch className="h-6 w-7" />
+              <h3 className="display mt-8 text-[26px] leading-[1.1]">{v.title}</h3>
+              <p className="mt-3 text-[16px] leading-relaxed text-plum-700">{v.text}</p>
+            </Reveal>
           ))}
-          <StaggerItem className="flex flex-col justify-between rounded-[28px] bg-butter p-8">
-            <p className="text-[12px] font-bold uppercase tracking-[0.2em]">Ofsted registered</p>
-            <p className="mt-8 font-display text-[36px] font-semibold tracking-[-0.03em]">
+          <Reveal delay={0.3} tilt={3} className="flex flex-col justify-between rounded-t-[999px] rounded-b-[32px] bg-butter px-8 pb-8 pt-20 text-center">
+            <BadgeCheck className="mx-auto h-8 w-8" />
+            <p className="mt-4 text-[14px] font-bold">Ofsted registered</p>
+            <p className="mt-2 font-display text-[40px] font-semibold tracking-[-0.03em]">
               <Fill>{site.ofsted}</Fill>
             </p>
-            <p className="mt-2 text-[14px] text-plum-700">Ages <Fill>{site.ages}</Fill></p>
-          </StaggerItem>
-        </Stagger>
+            <p className="mt-1 text-[14px] text-plum-700">Ages <Fill>{site.ages}</Fill></p>
+          </Reveal>
+        </div>
       </section>
     </>
   )
