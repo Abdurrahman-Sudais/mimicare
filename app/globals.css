@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-oat font-sans text-plum;
+    overflow-x: clip;
+  }
+  ::selection {
+    @apply bg-butter text-plum;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-butter ring-offset-2 ring-offset-oat;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12;
+  }
+  /* Section label, led by the small arch from the logo */
+  .kicker {
+    @apply inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.22em] text-plum-500;
+  }
+  .kicker::before {
+    content: '';
+    @apply block h-3 w-3.5 shrink-0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M2.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5' fill='none' stroke='%23D7745A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  .kicker-light {
+    @apply text-white/70;
+  }
+  .display {
+    @apply font-display font-semibold tracking-[-0.03em] text-plum;
+  }
+  .accent {
+    @apply text-clay-700;
+  }
+  .btn {
+    @apply relative inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-7 py-4 text-[15px] font-bold transition-colors duration-300;
+  }
+  .btn-primary {
+    @apply btn bg-plum text-white hover:bg-plum-700;
+  }
+  .btn-ghost {
+    @apply btn border border-plum/20 text-plum hover:border-plum hover:bg-plum hover:text-white;
+  }
+  .btn-butter {
+    @apply btn bg-butter text-plum hover:bg-[#F7DC92];
+  }
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-underline:hover {
+      background-size: 100% 1.5px;
+    }
+  }
+  .field {
+    @apply w-full rounded-[18px] border border-line bg-white px-5 py-4 text-[16px] text-plum transition placeholder:text-plum-500/70 focus:border-plum focus:outline-none focus:ring-0;
+  }
+  /* A bracketed value still waiting for the client. Easy to spot before launch. */
+  .todo {
+    @apply rounded bg-butter-100 px-1 text-clay-700 outline-dashed outline-1 outline-clay-700/50;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Subtle paper grain */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
