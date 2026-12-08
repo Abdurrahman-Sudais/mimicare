@@ -10,14 +10,14 @@ export const site = {
   name: 'Mimi Care',
   tagline: 'Like home, with a little more wonder.',
 
-  /** The full age range cared for. Shown everywhere ages appear. TO CONFIRM: the upper age. */
-  ages: '5 to [16]',
+  /** The full age range cared for. Shown everywhere ages appear. */
+  ages: '5 to 16',
   /** Same range for small spaces, e.g. "0–11". */
-  agesShort: '5–[16]',
+  agesShort: '5–16',
 
-  hours: '[Days], 9am to 6pm',
+  hours: 'Every day, 9am to 6pm',
   /** Just the times, for small spaces. */
-  hoursShort: '9am to 6pm',
+  hoursShort: 'Every day, 9am–6pm',
   /** Ofsted registration number (from the certificate of registration). */
   ofsted: '2770968',
 
