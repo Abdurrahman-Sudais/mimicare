@@ -14,10 +14,10 @@ export const site = {
   childminder: '[Childminder’s full name]',
   firstName: '[First name]',
 
-  /** The full age range cared for, e.g. "0 to 11". Shown everywhere ages appear. */
-  ages: '[? to ?]',
+  /** The full age range cared for. Shown everywhere ages appear. TO CONFIRM: the upper age. */
+  ages: '5 to [16]',
   /** Same range for small spaces, e.g. "0–11". */
-  agesShort: '[?–?]',
+  agesShort: '5–[16]',
 
   hours: '[Days], 9am to 6pm',
   /** Ofsted registration number (from the certificate of registration). */
@@ -69,7 +69,7 @@ const hi = isSet(site.firstName) ? `Hi ${site.firstName}` : 'Hi'
 
 /** Pre-filled WhatsApp messages, written the way a parent would actually text. */
 export const waMessages = {
-  general: `${hi}! I found Mimi Care online and wanted to ask if you have any spaces coming up for my little one?`,
+  general: `${hi}! I found Mimi Care online and wanted to ask if you have any spaces coming up for my child after school?`,
   visit: `${hi}, I’d love to come and see your setting. When would be a good time to pop round?`,
 }
 
@@ -84,67 +84,68 @@ export const nav = [
 ]
 
 /**
- * What Mimi Care offers. TO CONFIRM WITH CLIENT: which of these she offers,
- * the ages for each, and which schools she drops off and collects from.
+ * What Mimi Care offers (school-age care, as on the Sumsy site).
+ * TO CONFIRM WITH CLIENT: which of these she offers, which schools she collects from,
+ * and whether ad hoc sessions are available.
  */
 export const offers = [
   {
-    slug: 'little-ones',
-    title: 'Babies & toddlers',
-    age: '[Ages to confirm]',
-    image: '/images/offer-little-ones.jpg',
-    alt: 'A toddler holding up two wooden blocks and studying them closely',
+    slug: 'after-school',
+    title: 'After-school care',
+    age: `Ages ${site.ages}`,
+    image: '/images/offer-after-school.jpg',
+    alt: 'A boy resting his head on his hand as he writes in a notebook at a table',
     summary:
-      'Gentle days built around naps, feeds and plenty of cuddles, with lots to explore at their own pace.',
-    points: ['Routines that follow yours at home', 'Sensory, messy and floor play', 'Notes on sleep, food and nappies'],
+      'Collected from school and brought back to a calm, friendly home, with a snack, help with homework and time to play until you arrive.',
+    points: ['Pick-ups from [schools to confirm]', 'A snack when they get in', 'Homework time, then time to unwind'],
   },
   {
-    slug: 'pre-school',
-    title: 'Pre-schoolers',
-    age: '[Ages to confirm]',
-    image: '/images/offer-pre-school.jpg',
-    alt: 'A young boy painting with a watercolour set at a table',
+    slug: 'holidays',
+    title: 'School holidays',
+    age: `Ages ${site.ages}`,
+    image: '/images/offer-holidays.jpg',
+    alt: 'Two children in helmets heading down a tree-lined park path, one of them on a bike',
     summary:
-      'Play-based learning that follows the Early Years Foundation Stage, so they start school curious and confident.',
-    points: ['Early reading, counting and mark-making', 'Stories, songs and make-believe', 'Getting ready for school'],
+      'Full days during half-terms and the long holidays, so work carries on as normal and your child has a summer worth talking about.',
+    points: ['Half-terms, Easter, summer and Christmas', 'Crafts, games, baking and fresh air', 'Book ahead at the start of each term'],
   },
   {
-    slug: 'school-age',
-    title: 'School pick-ups & holidays',
-    age: '[Ages to confirm]',
-    image: '/images/offer-school-age.jpg',
-    alt: 'A child throwing an armful of autumn leaves in a park',
+    slug: 'flexible',
+    title: 'Flexible sessions',
+    age: `Ages ${site.ages}`,
+    image: '/images/offer-flexible.jpg',
+    alt: 'Looking down on a child making a paper craft at a table scattered with pencils, scissors and coloured card',
     summary:
-      'A calm, friendly place to land after school and during the holidays, with time to unwind, play and do homework.',
-    points: ['Drop-offs and pick-ups from [schools to confirm]', 'Homework time and a quiet corner', 'Holiday projects and days out'],
+      'For the weeks that don’t go to plan: an inset day, a late meeting or a one-off. Send a message and I’ll tell you straight away if there’s a space.',
+    points: ['Regular or one-off sessions', 'Inset days and training days', 'Quick answers on WhatsApp'],
   },
 ]
 
 export const day = [
-  { time: 'Morning', title: 'Arrive & settle', text: 'A warm welcome, a familiar face and time to ease into the day.' },
-  { time: 'Mid-morning', title: 'Play & explore', text: 'Stories, building, painting and make-believe, led by what your child loves.' },
-  { time: 'Out and about', title: 'Fresh air', text: 'The garden, the park, the library or a local group. Little legs need room to run.' },
-  { time: 'Midday', title: 'Lunch together', text: 'Around the table, then a rest or quiet time for the little ones.' },
-  { time: 'Home time', title: 'A proper hand-over', text: 'A calm end to the day, and a real chat with you about how it went.' },
+  { time: 'Home time', title: 'Collected from school', text: 'A friendly face at the gate and a chat about the day on the walk back.' },
+  { time: 'First thing', title: 'Snack & unwind', text: 'Something to eat, a drink and a bit of quiet time to switch off after school.' },
+  { time: 'Then', title: 'Homework time', text: 'A calm table and help when they need it, so homework is done before you arrive.' },
+  { time: 'After that', title: 'Play & make', text: 'Games, building, drawing, baking or time outside. They choose, I join in.' },
+  { time: 'Pick-up', title: 'A proper hand-over', text: 'A real chat with you about how it went, so nothing gets missed.' },
 ]
 
 /** TO CONFIRM: how updates are shared (app, WhatsApp, photos) and how often. */
 export const values = [
   {
     title: 'Safety first',
-    text: 'Ofsted registered, with safe routines and a home set up for little explorers. Safeguarding comes before everything.',
+    text: 'Ofsted registered, with safe routines, a secure home and a clear plan for every pick-up. Safeguarding comes before everything.',
   },
   {
     title: 'One familiar face',
-    text: 'Your child is cared for by someone who knows their comforts, their quirks and their favourite story.',
+    text: 'Your child is cared for by the same person every day, someone who knows their friends, their worries and their favourite snack.',
   },
   {
     title: 'Kept in the loop',
-    text: 'Updates through the day and an honest chat at pick-up, so you’re never left wondering.',
+    text: 'A message when they’re collected and an honest chat at pick-up, so you’re never left wondering.',
   },
   {
-    title: 'Learning through play',
-    text: 'Days shaped around your child’s interests, guided by the Early Years Foundation Stage.',
+    title: 'Room to be themselves',
+    text: 'After a long school day, children need to relax. Homework gets done, then there’s time to play, make and talk.',
   },
 ]
 
@@ -155,19 +156,23 @@ export const faqs = [
   },
   {
     q: 'What ages do you care for?',
-    a: `Children aged ${site.ages}. Every child gets a routine that suits their age, from naps and messy play for the little ones to homework time for school-age children.`,
+    a: `Children aged ${site.ages}. Younger ones get plenty of play and a gentle routine, and older children get a quiet space for homework and a bit more independence.`,
+  },
+  {
+    q: 'Which schools do you collect from?',
+    a: '[To confirm with the client: the schools she drops off at and collects from.]',
   },
   {
     q: 'What are your hours?',
     a: `${site.hours}. If you need something slightly different, just ask and we can talk it through.`,
   },
   {
-    q: 'Do you accept funded hours or Tax-Free Childcare?',
-    a: '[To confirm with the client: funded hours for 2, 3 and 4-year-olds, working-parent hours, Tax-Free Childcare and childcare vouchers.]',
+    q: 'Can I pay with Tax-Free Childcare or childcare vouchers?',
+    a: '[To confirm with the client: Tax-Free Childcare, childcare vouchers, and the fees and booking terms.]',
   },
   {
-    q: 'Are meals and snacks included?',
-    a: '[To confirm with the client: which meals and snacks are provided, and how allergies and dietary needs are handled.]',
+    q: 'Is food included?',
+    a: '[To confirm with the client: which snacks and meals are provided, and how allergies and dietary needs are handled.]',
   },
   {
     q: 'How do I arrange a visit?',
@@ -177,15 +182,15 @@ export const faqs = [
 
 /** Stock placeholders from Unsplash. Replace with real photos (with written parental consent). */
 export const gallery = [
+  { src: '/images/g-baking.jpg', alt: 'A girl in an apron shaping dough while baking with an adult in a bright kitchen', tag: 'Baking', w: 1600, h: 900 },
+  { src: '/images/g-woods-walk.jpg', alt: 'Two children in helmets riding scooters along a sunny woodland path', tag: 'Outdoors', w: 1600, h: 2400 },
   { src: '/images/g-play-dough.jpg', alt: 'A child’s hands shaping rainbow-coloured play dough', tag: 'Creative', w: 1600, h: 1068 },
-  { src: '/images/g-block-tower.jpg', alt: 'A tall tower built from colourful wooden blocks', tag: 'Play', w: 1600, h: 2400 },
-  { src: '/images/g-leaves-toddler.jpg', alt: 'A toddler in a mustard coat, bobble hat and wellies walking through autumn leaves', tag: 'Outdoors', w: 1600, h: 1067 },
-  { src: '/images/g-reading.jpg', alt: 'An adult and a curly-haired child sitting on floor cushions, reading a large picture book', tag: 'Stories', w: 1600, h: 900 },
+  { src: '/images/g-homework.jpg', alt: 'A child working through a page of maths sums in an exercise book', tag: 'Homework', w: 1600, h: 1200 },
+  { src: '/images/g-lego.jpg', alt: 'A child building a small LEGO house with two minifigures beside it', tag: 'Play', w: 1600, h: 1067 },
+  { src: '/images/g-running.jpg', alt: 'A black and white photo of a boy running through long grass in a park', tag: 'Outdoors', w: 1600, h: 2400 },
   { src: '/images/g-painting.jpg', alt: 'A child holding up a bold painting of a smiling figure and an orange sun', tag: 'Creative', w: 1600, h: 1067 },
-  { src: '/images/g-tunnel.jpg', alt: 'A baby crawling through a play tunnel towards the camera', tag: 'Play', w: 1600, h: 1067 },
+  { src: '/images/g-block-tower.jpg', alt: 'A tall tower built from colourful wooden blocks', tag: 'Play', w: 1600, h: 2400 },
   { src: '/images/g-woods.jpg', alt: 'A child in a patterned jumper standing on a leafy woodland path', tag: 'Outdoors', w: 1600, h: 2404 },
-  { src: '/images/g-high-chair.jpg', alt: 'A baby in a headband sitting in a high chair, looking at the camera', tag: 'Mealtimes', w: 1600, h: 2399 },
-  { src: '/images/g-autumn-sit.jpg', alt: 'A toddler sitting among fallen yellow leaves in a park', tag: 'Outdoors', w: 1600, h: 1067 },
 ]
 
 // Public URL of the site. Set NEXT_PUBLIC_SITE_URL once the domain is live;

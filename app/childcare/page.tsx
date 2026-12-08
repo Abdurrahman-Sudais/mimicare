@@ -12,7 +12,7 @@ import { isSet, offers, site, values } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Childcare',
-  description: `Home-based childcare from an Ofsted-registered childminder${isSet(site.area) ? ` in ${site.area}` : ''}: babies and toddlers, pre-schoolers, school pick-ups and holidays. Book a visit.`,
+  description: `Home-based childcare from an Ofsted-registered childminder${isSet(site.area) ? ` in ${site.area}` : ''}: after-school care, school pick-ups and holiday cover${site.ages.includes('[') ? '' : ` for children aged ${site.ages}`}. Book a visit.`,
 }
 
 const masks = ['rounded-t-[999px] rounded-b-[32px]', 'rounded-[32px]', 'rounded-t-[999px] rounded-b-[32px]']
@@ -22,8 +22,8 @@ export default function ChildcarePage() {
     <>
       <PageHero
         kicker="Childcare"
-        title={['A home where little ones ', { text: 'flourish.', accent: true }]}
-        intro="Warm, safe and engaging care in a real home, with a routine that fits your family and a familiar face every day."
+        title={['After school, ', { text: 'and all holiday.', accent: true }]}
+        intro="Safe, friendly care in a real home before your child heads back to you: collected from school, fed, homework done and time to play."
       >
         <Reveal delay={0.55}>
           <p className="mt-8 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full bg-white px-5 py-3 text-[15px] font-semibold">

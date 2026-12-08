@@ -43,7 +43,7 @@ export default function AboutPage() {
                 <Fill>[A short introduction in the childminder’s own words: who they are, their background with children, and what led them to open Mimi Care.]</Fill>
               </p>
               <p>
-                <Fill>[Training and qualifications, exactly as the client confirms them. For example: Early Years qualification, paediatric first aid, safeguarding, food hygiene.]</Fill>
+                <Fill>[Training and qualifications, exactly as the client confirms them. For example: childcare qualification, paediatric first aid, safeguarding, food hygiene.]</Fill>
               </p>
               <p>
                 Choosing a childminder means choosing a person, not just a place. That&apos;s why every family is welcome to visit, ask anything and

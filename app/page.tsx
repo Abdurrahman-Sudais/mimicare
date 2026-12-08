@@ -71,8 +71,8 @@ export default function HomePage() {
             <Arches
               priority
               className="mx-auto max-w-[600px]"
-              big={{ src: '/images/hero-big.jpg', alt: 'A smiling baby crawling across the floor towards the camera, with an adult close behind', position: '50% 55%' }}
-              small={{ src: '/images/hero-small.jpg', alt: 'An adult and a child reading a picture book together on floor cushions', position: '62% 50%' }}
+              big={{ src: '/images/hero-big.jpg', alt: 'A girl in a checked shirt laughing with an adult as they bake together at the kitchen table', position: '76% 40%' }}
+              small={{ src: '/images/hero-small.jpg', alt: 'A boy kneeling on the floor, sorting through a big pile of LEGO bricks', position: '80% 50%' }}
             />
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function HomePage() {
 
       {/* MARQUEE */}
       <section className="bg-plum py-8 text-oat" aria-label="What I offer">
-        <Marquee items={['Babies & toddlers', 'Pre-schoolers', 'School pick-ups', 'Holiday care', 'Learning through play', 'Outdoor adventures']} />
+        <Marquee items={['After-school care', 'School pick-ups', 'Homework help', 'Holiday care', 'Inset days', 'Outdoor adventures']} />
       </section>
 
       {/* STATEMENT */}
@@ -98,11 +98,11 @@ export default function HomePage() {
         <div className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="kicker">Childcare</p>
-            <SplitHeading className="display mt-6 text-[40px] leading-[1.02] sm:text-[60px]" parts={['Care for every ', { text: 'stage.', accent: true }]} />
+            <SplitHeading className="display mt-6 text-[40px] leading-[1.02] sm:text-[60px]" parts={['Care around the ', { text: 'school day.', accent: true }]} />
           </div>
           <Reveal>
             <p className="max-w-md text-[17px] leading-relaxed text-plum-500">
-              I care for children aged <Fill>{site.ages}</Fill>, with days shaped around each age, from first steps to homework.
+              I care for children aged <Fill>{site.ages}</Fill>, after school and through the holidays, so work and family life fit together.
             </p>
           </Reveal>
         </div>
@@ -138,12 +138,12 @@ export default function HomePage() {
               <SplitHeading className="display mt-6 text-[40px] leading-[1.02] sm:text-[60px]" parts={['Rhythm, routine\nand ', { text: 'room to play.', accent: true }]} />
               <Reveal>
                 <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-plum-500">
-                  Children feel safe when the day feels familiar. Every day has a gentle shape, with plenty of space for surprises.
+                  Children settle when the afternoon feels familiar. Every day after school has the same easy shape, with plenty of room for fun.
                 </p>
               </Reveal>
               <Reveal delay={0.1}>
                 <div className="relative mt-10 hidden aspect-[4/5] w-60 overflow-hidden rounded-t-full lg:block">
-                  <Image src="/images/day-reading.jpg" alt="An adult and a child lying on the floor in front of a play tent, laughing over a book" fill sizes="240px" className="object-cover object-[45%_50%]" />
+                  <Image src="/images/day-homework.jpg" alt="A boy in glasses writing in an exercise book at a table, with a stack of books beside him" fill sizes="240px" className="object-cover object-[38%_50%]" />
                 </div>
               </Reveal>
             </div>

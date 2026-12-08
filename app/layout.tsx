@@ -21,7 +21,7 @@ const figtree = Figtree({
 })
 
 const where = isSet(site.area) ? ` in ${site.area}` : ''
-const description = `Mimi Care is an Ofsted-registered childminder${where}: warm, home-based childcare where your child is known by name and you’re always kept in the loop.`
+const description = `Mimi Care is an Ofsted-registered childminder${where}: after-school and holiday care in a real home, where your child is known by name and you’re always kept in the loop.`
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
